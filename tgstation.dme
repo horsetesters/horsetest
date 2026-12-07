@@ -7263,6 +7263,7 @@
 #include "modular_horsetest\modules\horse\code\horse_items.dm"
 #include "modular_horsetest\modules\horse\code\horse_ui.dm"
 #include "modular_horsetest\modules\horse\code\jumps.dm"
+#include "modular_horsetest\modules\horse\code\spooky.dm"
 #include "modular_horsetest\modules\power\horsematter\code\horsematter.dm"
 #include "modular_horsetest\modules\revolvers\code\revolvers.dm"
 // END_INCLUDE
