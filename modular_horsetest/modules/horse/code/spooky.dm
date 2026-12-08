@@ -12,6 +12,13 @@
  * * ignore_walls - Whether or not the sound can pass through walls.
  */
 /proc/spookynoise(atom/source, extrarange as num, ignore_walls = TRUE)
+	if(isarea(source))
+		CRASH("playsound(): source is an area")
+
+	var/turf/turf_source = get_turf(source)
+	if (!turf_source)
+		return
+
 	var/list/listeners
 	var/maxdistance = SOUND_RANGE + extrarange
 	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
