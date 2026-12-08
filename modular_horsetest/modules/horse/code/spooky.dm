@@ -10,8 +10,9 @@
  * * source - origin of the noise
  * * extrarange - modifier for sound range. This gets added on top of SOUND_RANGE.
  * * ignore_walls - Whether or not the sound can pass through walls.
+ * * spookiness - how scary the sound is. See SPOOKINESS_*.
  */
-/proc/spookynoise(atom/source, extrarange as num, ignore_walls = TRUE)
+/proc/spookynoise(atom/source, extrarange as num, ignore_walls = TRUE, spookiness = SPOOKINESS_MODERATE)
 	if(isarea(source))
 		CRASH("playsound(): source is an area")
 
@@ -45,5 +46,5 @@
 		if(!mob_turf)
 			continue
 		if(get_dist_euclidean(mob_turf, turf_source) <= maxdistance)
-			SEND_SIGNAL(listening_mob, COMSIG_MOB_HEARD_SPOOKY_NOISE, source)
+			SEND_SIGNAL(listening_mob, COMSIG_MOB_HEARD_SPOOKY_NOISE, source, spookiness)
 	return
